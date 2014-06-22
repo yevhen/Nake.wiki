@@ -25,7 +25,6 @@ foreach (var variable in Var.All())
 
 For working with environment variables in different than 'Process' scope, just use appropriate nested properties, which have the same api:
 ```cs
-Var.Process["Log"] = 1;
-Var.Machine["Log"] = 1;
 Var.User["Log"] = 1;
+Var.Machine["Log"] = 1;
 ```
