@@ -48,11 +48,6 @@ FileSet files = new string[]{"a.txt", "*.rc"};
 foreach (var path in new FileSet{"*.txt"})
     Console.WriteLine(path);
 
-// the implicit conversion from file set to string
-// will resolve all paths and will return string 
-// with all file paths separated by ' '
-Cmd(@"nunit-console.exe {tests}");
-
 // use explicit add methods to manipulate file set
 var files = new FileSet();
 files.Add("a.txt|b.txt");
@@ -94,6 +89,20 @@ var files = new FileSet("Output")
     "Utility.dll"                 
 }
 ```
+You can implicitly convert file set to a sequence of MSBuild task items, which then could be directly passed to any MSBuild task, which expects array of task item as input:
+
+```cs
+using MSBuild.Community.Tasks.Xml;
+
+[Task] void RunNUnit()
+{
+    MSBuild(new NUnit
+    {
+         Assemblies = new FileSet {@"*.Tests.dll"},
+         DisableShadowCopy = true
+    });
+}
+```
 
 ##### Transforming file paths
 
@@ -111,7 +120,7 @@ A
 After running the code below:
 ```cs
 FileSet tree = @"**\*;**\*.*";
-var result = tree.Mirror("Dir");
+string[] result = tree.Mirror("Dir");
 ```
 `result` will have the following paths:
 ```
@@ -137,7 +146,7 @@ A
 After running the code below:
 ```cs
 FileSet tree = @"**\*;**\*.*";
-var result = tree.Flatten("Dir");
+string[] result = tree.Flatten("Dir");
 ```
 `result` will have the following paths:
 ```
@@ -164,7 +173,7 @@ After running the code below:
 ```cs
 FileSet tree = @"**\*;**\*.*";
 
-var result = files.Transform((FileSet.Item x) => 
+string[] result = files.Transform((FileSet.Item x) => 
     Path.Combine(@"C:\Dir", x.RecursivePath, x.Name + ".tmp")
 );
 ```
