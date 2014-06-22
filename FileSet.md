@@ -32,7 +32,21 @@ var files = new FileSet
 
 // use implicit conversions, to convert 
 // from string to file set and vice versa
-FileSet tests = @"{outputPath}\*.Tests.dll";
+FileSet testAssemblies = @"{outputPath}\*.Tests.dll";
+
+// the implicit conversion from file set to string
+// will resolve all paths and will return string 
+// with all file paths separated by ' '
+Cmd(@"nunit-console.exe {testAssemblies}");
+
+// use implicit conversion from/to string array
+string[] files = new FileSet{"*.txt"};
+FileSet files = new string[]{"a.txt", "*.rc"};
+
+// you can enumerate file set, which will 
+// give you back fully resolved file paths
+foreach (var path in new FileSet{"*.txt"})
+    Console.WriteLine(path);
 
 // the implicit conversion from file set to string
 // will resolve all paths and will return string 
@@ -57,10 +71,14 @@ files.Exclude(new Regex("[0-9]+\.txt"));
 // (refer to FileSet.Item below for details)
 FileSet files = @"**\*.*";
 files.Exclude(item => item.Extension == "txt");
+
+// you can use Resolve() method to get back
+// fully resolved file paths as FileSet.Item structures
+// (refer to FileSet.Item below for details)
+foreach (var item in new FileSet{@"**\*.txt"}.Resolve())
+    Console.WriteLine(item.RecursivePath);
 ```
-
-You can also specify base path (like in NAnt) when constructing FileSet.
-
+You can also specify base path ala NAnt, when constructing FileSet.
 ```cs
 // so instead of this
 var files = new FileSet
@@ -78,6 +96,40 @@ var files = new FileSet("Output")
 ```
 
 ##### Transforming file paths
+
+###### Mirror directory structure
+
+Having the following hierarchy:
+```
+A
+|__ F1.txt
+|__ F2.txt 
+|__ B
+   |__ F3.txt
+   |__ F4.txt
+```
+After running this code:
+```cs
+FileSet tree = @"**\*;**\*.*";
+var mirrored = tree.Mirror("Dir");
+```
+`mirrored` will have the following paths:
+```
+Dir
+|__ A
+   |__ F1.txt
+   |__ F2.txt 
+   |__ B
+      |__ F3.txt
+      |__ F4.txt
+```
+###### Flatten directory structure
+
+```cs
+
+```
+
+###### Custom transform
 
 ```cs
 
