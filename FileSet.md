@@ -108,12 +108,12 @@ A
    |__ F3.txt
    |__ F4.txt
 ```
-After running this code:
+After running the code below:
 ```cs
 FileSet tree = @"**\*;**\*.*";
-var mirrored = tree.Mirror("Dir");
+var result = tree.Mirror("Dir");
 ```
-`mirrored` will have the following paths:
+`result` will have the following paths:
 ```
 Dir
 |__ A
@@ -125,12 +125,66 @@ Dir
 ```
 ###### Flatten directory structure
 
-```cs
-
+Having the following hierarchy:
 ```
-
-###### Custom transform
-
-```cs
-
+A
+|__ F1.txt
+|__ F2.txt 
+|__ B
+   |__ F3.txt
+   |__ F4.txt
 ```
+After running the code below:
+```cs
+FileSet tree = @"**\*;**\*.*";
+var result = tree.Flatten("Dir");
+```
+`result` will have the following paths:
+```
+Dir
+|__ A
+|__ F1.txt
+|__ F2.txt 
+|__ B
+|__ F3.txt
+|__ F4.txt
+```
+###### Custom transform function
+
+Having the following hierarchy:
+```
+A
+|__ F1.txt
+|__ F2.txt 
+|__ B
+   |__ F3.txt
+   |__ F4.txt
+```
+After running the code below:
+```cs
+FileSet tree = @"**\*;**\*.*";
+
+var result = files.Transform((FileSet.Item x) => 
+    Path.Combine(@"C:\Dir", x.RecursivePath, x.Name + ".tmp")
+);
+```
+`result` will have the following paths:
+```
+Dir
+|__ A
+   |__ F1.tmp
+   |__ F2.tmp 
+   |__ B
+      |__ F3.tmp
+      |__ F4.tmp
+```
+The custom `FileSet.Item` structure, that will be passed to transform function, represents fully resolved file/folder path within FileSet and will have the following fields:
+
+|Field         |Description                                                           |
+|:-------------|:---------------------------------------------------------------------|
+|BasePath      |Base directory path, not including recursive directory (absolute path)|
+|FullPath      |Full path in original directory tree (absolute path)                  |
+|RecursivePath |Part of the path captured recursively (relative path)                 |
+|FileName      |File name including extension                                         |
+|Name          |File name without extension                                           |
+|Extension     |File extension                                                        |
