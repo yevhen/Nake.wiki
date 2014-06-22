@@ -21,20 +21,30 @@ Cmd(@"
 ##### Running MSBuild
 
 ```cs
+// build Nake.sln using default target
+MSBuild("Nake.sln");
+
+// multiple projects could be specified
+MSBuild(new[]{"Nake.csproj", ""Nake.Tests.csproj"});    
+
+// globbing is also supported
+MSBuild("*.csproj|-:*.Tests.csproj");    
+
+// optional parameters give you more granular control
 MSBuild(
- "Nake.sln",                          // solution name, array of project paths or use globbing
- string properties = null,            // additional properties as "Prop1=Value;Prop2=Value"
- string targets = null,               // specify targets "Target1;Target2" string
- bool buildInParallel = true,         // enable or disable parallel build (on by default)
- int? maxDegreeOfParallelism = null,  // control degree of parallelism (CPU count by default)
- string toolsVersion = "4.0",         // specify tools version to use  
- MSBuildVerbosity verbosity = null)   // define logging verbosity
+ "*.csproj",                               
+ properties: "Prop1=Value;Prop2=Value",    // optional
+ targets: "Target1;Target2",               // optional
+ buildInParallel: true,                    // optional ('true' by default)
+ maxDegreeOfParallelism: 8,                // optional (Environment.CpuCount by default)
+ toolsVersion: "4.0",                      // optional ('4.0' by default)
+ verbosity: MSBuildVerbosity.Normal)       // optional (Normal by default)
 ```
 Verbosity levels are:
-* **Detailed **- displays errors, warnings, messages with high or normal importance, all status events, and a build summary
-* **Diagnostic **- displays all errors, warnings, messages, status events, and a build summary
-* **Minimal **- displays errors, warnings, messages with high importance, and a build summary
-* **Normal **- displays errors, warnings, messages with high importance, some status events, and a build summary
-* **Quiet **- displays only build summary
+* **Detailed ** - displays errors, warnings, messages with high or normal importance, all status events, and a build summary
+* **Diagnostic ** - displays all errors, warnings, messages, status events, and a build summary
+* **Minimal ** - displays errors, warnings, messages with high importance, and a build summary
+* **Normal ** - displays errors, warnings, messages with high importance, some status events, and a build summary
+* **Quiet ** - displays only build summary
 
-**Normal **is the default verbosity level.
+**Normal ** is the default verbosity level.
