@@ -7,5 +7,25 @@ using Nake.Env;
 // on the process level
 Var["Log"] = 1;
 
-Console.WriteLine(Var["Log"]);
+// will print environment variable Log
+// defined on the process level. 
+// Might return 'null' if 
+// such variable is not defined
+Console.WriteLine(Var["Log"]);        
+
+// Checks whether environment variable Log
+// is defined on the process level
+Console.WriteLine(Var.Defined("Log"));
+
+// will print out all environment variable pairs
+// which are defined on the process level
+foreach (var variable in Var.All())
+    Console.WriteLine(variable);
+```
+
+For working with environment variables in different than 'Process' scope, just use appropriate nested properties, which have the same api:
+```cs
+Var.Process["Log"] = 1;
+Var.Machine["Log"] = 1;
+Var.User["Log"] = 1;
 ```
