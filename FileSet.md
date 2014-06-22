@@ -59,7 +59,7 @@ FileSet files = @"**\*.*";
 files.Exclude(item => item.Extension == "txt");
 ```
 
-You can also specify base path when constructing FileSet. This is similar to NAnt way of selecting files and fodlers.
+You can also specify base path (like in NAnt) when constructing FileSet.
 
 ```cs
 // so instead of this
