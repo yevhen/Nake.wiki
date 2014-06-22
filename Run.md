@@ -79,7 +79,7 @@ using MSBuild.Community.Tasks.Xml;
 }
 ```
 
-The `MSBuild` function above, will also return the given task back, after execution. This allows you to inspect any `Output` properties of the task, so you can easily obtain any task outputs (results).
+The `MSBuild()` function above, will also return the given task back, after execution. This allows you to inspect any `Output` properties of the task, so you can easily obtain any task outputs (results).
 
 ```cs
 var xmlUpdate = MSBuild(new XmlMassUpdate
