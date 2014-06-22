@@ -1,5 +1,8 @@
 ##### Working with command-line
+
 ```cs
+using Nake.Run;
+
 // call command-line executables, commands or batch scripts
 Cmd("Zip.exe {files}");
 
@@ -21,6 +24,8 @@ Cmd(@"
 ##### Running MSBuild
 
 ```cs
+using Nake.Run;
+
 // build Nake.sln using default target
 MSBuild("Nake.sln");
 
@@ -48,3 +53,43 @@ Verbosity levels are:
 * **Quiet** - displays only build summary
 
 **Normal** is the default verbosity level.
+
+##### Executing external MSBuild tasks
+
+To make the transitioning from MSBuild easier, Nake comes with the ability to execute any external MSBuild task. You can simply reference any .NET dll, which contains MSBuild tasks (such as CommunityTasks or ExtensionPack) and execute any task from it.
+
+```cs
+#r "Packages\MSBuildTasks.1.4.0.56\tools\MSBuild.Community.Tasks.dll"
+
+using Nake;
+using Nake.Run;
+
+using MSBuild.Community.Tasks.Xml;
+
+[Task] void UpdateWebConfig()
+{
+    MSBuild(new XmlMassUpdate
+    {
+         ContentFile = "{OutputPath}\web.config",
+         SubstitutionsFile = "{SubstitutionsFilePath}", 
+         ContentRoot = "/configuration",
+         SubstitutionsRoot = "/configuration/substitutions/{Configuration}"
+    });
+}
+```
+
+The `MSBuild` function above, will also return the given task back, after execution. This allows you to inspect any `Output` properties of the task, so you can easily obtain any task outputs (results).
+
+```cs
+var xmlUpdate = MSBuild(new XmlMassUpdate
+{
+     ContentFile = "{OutputPath}\web.config",
+     SubstitutionsFile = "{SubstitutionsFilePath}", 
+     ContentRoot = "/configuration",
+     SubstitutionsRoot = "/configuration/substitutions/{Configuration}"
+});
+
+Console.WriteLine(xmlUpdate.ContentPathUsedByTask);
+Console.WriteLine(xmlUpdate.MergedPathUsedByTask);
+Console.WriteLine(xmlUpdate.SubstitutionsPathUsedByTask);
+```
