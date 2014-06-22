@@ -39,7 +39,7 @@ FileSet tests = @"{outputPath}\*.Tests.dll";
 // with all file paths separated by ' '
 Cmd(@"nunit-console.exe {tests}");
 
-// use explicit methods to manipulate file set
+// use explicit add methods to manipulate file set
 var files = new FileSet();
 files.Add("a.txt|b.txt");
 files.Add(new[]{"a.txt", "b.txt|c.txt"});
@@ -53,6 +53,28 @@ files.Exclude("b.txt");
 FileSet files = @"**\*.*";
 files.Exclude(new Regex("[0-9]+\.txt"));
 
+// exclude files by custom function
+// (refer to FileSet.Item below for details)
+FileSet files = @"**\*.*";
+files.Exclude(item => item.Extension == "txt");
+```
+
+You can also specify base path when constructing FileSet. This is similar to NAnt way of selecting files and fodlers.
+
+```cs
+// so instead of this
+var files = new FileSet
+{
+    @"Output\Nake.dll",
+    @"Output\Utility.dll"                 
+}
+
+// you can do this
+var files = new FileSet("Output")
+{
+    "Nake.dll",
+    "Utility.dll"                 
+}
 ```
 
 ##### Transforming file paths
