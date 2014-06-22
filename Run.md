@@ -25,7 +25,7 @@ Cmd(@"
 MSBuild("Nake.sln");
 
 // multiple projects could be specified
-MSBuild(new[]{"Nake.csproj", ""Nake.Tests.csproj"});    
+MSBuild(new[]{"Nake.csproj", "Nake.Tests.csproj"});    
 
 // globbing is also supported
 MSBuild("*.csproj|-:*.Tests.csproj");    
@@ -36,15 +36,15 @@ MSBuild(
  properties: "Prop1=Value;Prop2=Value",    // optional
  targets: "Target1;Target2",               // optional
  buildInParallel: true,                    // optional ('true' by default)
- maxDegreeOfParallelism: 8,                // optional (Environment.CpuCount by default)
+ maxDegreeOfParallelism: 8,                // optional (Env.CpuCount by default)
  toolsVersion: "4.0",                      // optional ('4.0' by default)
  verbosity: MSBuildVerbosity.Normal)       // optional (Normal by default)
 ```
 Verbosity levels are:
-* **Detailed ** - displays errors, warnings, messages with high or normal importance, all status events, and a build summary
-* **Diagnostic ** - displays all errors, warnings, messages, status events, and a build summary
-* **Minimal ** - displays errors, warnings, messages with high importance, and a build summary
-* **Normal ** - displays errors, warnings, messages with high importance, some status events, and a build summary
-* **Quiet ** - displays only build summary
+* **Detailed** - displays errors, warnings, messages with high or normal importance, all status events, and a build summary
+* **Diagnostic** - displays all errors, warnings, messages, status events, and a build summary
+* **Minimal** - displays errors, warnings, messages with high importance, and a build summary
+* **Normal** - displays errors, warnings, messages with high importance, some status events, and a build summary
+* **Quiet** - displays only build summary
 
-**Normal ** is the default verbosity level.
+**Normal** is the default verbosity level.
