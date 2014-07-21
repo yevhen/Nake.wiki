@@ -11,7 +11,9 @@ Cmd("install.bat"
     string[] environmentVariables = null, 
     string workingDirectory = null,
     bool echoOff = true, 
-    bool ignoreStdOutErrors = true
+    bool ignoreStdOutErrors = false,
+    bool ignoreExitCode = false,
+    bool disableStdOutLogging = false
 );
 
 // batch scripting is fully supported
