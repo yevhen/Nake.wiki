@@ -89,7 +89,7 @@ var files = new FileSet("Output")
     "Utility.dll"                 
 }
 ```
-You can implicitly convert file set to a sequence of MSBuild task items, which then could be directly passed to any MSBuild task, which expects array of task item as input:
+You can convert file set to a sequence of MSBuild task items, which then could be directly passed to any MSBuild task, which expects array of task item as input:
 
 ```cs
 using MSBuild.Community.Tasks.Xml;
@@ -98,7 +98,7 @@ using MSBuild.Community.Tasks.Xml;
 {
     MSBuild(new NUnit
     {
-         Assemblies = new FileSet {@"*.Tests.dll"},
+         Assemblies = new FileSet {@"*.Tests.dll"}.AsTaskItems(),
          DisableShadowCopy = true
     });
 }
