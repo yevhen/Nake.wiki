@@ -28,6 +28,8 @@ Copy(
     skipUnchangedFiles: true               // optional
 );
 
+There is also an overload which takes [[FileSet]] as first parameter.
+
 // move "a.txt", "b.txt" to "aa.txt", "bb.txt"
 Move(
     new[]{"a.txt", "b.txt"},
@@ -49,6 +51,8 @@ Move(
     "Dir",
     overwriteReadOnlyFiles: false          // optional
 );
+
+There is also an overload which takes [[FileSet]] as first parameter.
 
 // delete files "a.txt" and "b.txt"
 Delete("a.txt", "b.txt");
