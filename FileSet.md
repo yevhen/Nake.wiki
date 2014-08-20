@@ -32,11 +32,10 @@ var files = new FileSet
 
 // use implicit conversions, to convert 
 // from string to file set and vice versa
-FileSet testAssemblies = @"{outputPath}\*.Tests.dll";
+FileSet textFiles = @"{dir}\*.txt";
 
-// the implicit conversion from file set to string
-// will resolve all paths and will return string 
-// with all file paths separated by ' '
+// use custom ToString() overload, which takes path separator
+var testAssemblies = new FileSet{@"{outputPath}\*.Tests.dll"}.ToString(" ");
 Cmd(@"nunit-console.exe {testAssemblies}");
 
 // use implicit conversion from/to string array
@@ -89,7 +88,7 @@ var files = new FileSet("Output")
     "Utility.dll"                 
 }
 ```
-You can implicitly convert file set to a sequence of MSBuild task items, which then could be directly passed to any MSBuild task, which expects array of task item as input:
+You can convert file set to a sequence of MSBuild task items, which then could be directly passed to any MSBuild task, which expects array of task item as input:
 
 ```cs
 using MSBuild.Community.Tasks.Xml;
@@ -98,7 +97,7 @@ using MSBuild.Community.Tasks.Xml;
 {
     MSBuild(new NUnit
     {
-         Assemblies = new FileSet {@"*.Tests.dll"},
+         Assemblies = new FileSet {@"*.Tests.dll"}.AsTaskItems(),
          DisableShadowCopy = true
     });
 }
