@@ -1,4 +1,8 @@
-File-system convenience functions.
+**File-system convenience functions.**
+
+> NOTE: Internally, uses corresponding MSBuild tasks (by simply wrapping them), so all bugs and constraints of the following functions are the same as for orginal MSBuild tasks.
+
+### Copying files
 
 ```cs
 using Nake.FS;
@@ -27,8 +31,13 @@ Copy(
     overwriteReadOnlyFiles: false,         // optional
     skipUnchangedFiles: true               // optional
 );
-
+```
 There is also an overload which takes [[FileSet]] as first parameter.
+
+### Moving files
+
+```cs
+using Nake.FS;
 
 // move "a.txt", "b.txt" to "aa.txt", "bb.txt"
 Move(
@@ -51,8 +60,13 @@ Move(
     "Dir",
     overwriteReadOnlyFiles: false          // optional
 );
-
+```
 There is also an overload which takes [[FileSet]] as first parameter.
+
+### Deleting files
+
+```cs
+using Nake.FS;
 
 // delete files "a.txt" and "b.txt"
 Delete("a.txt", "b.txt");
@@ -60,15 +74,30 @@ Delete("a.txt", "b.txt");
 // recursively delete all files ending with ".txt",
 // excluding file with the name "foo.txt" (globbing patterns)
 Delete(@"**\*.txt|-:foo.txt");             
+```
+### Creating directories
+
+```cs
+using Nake.FS;
 
 // create directories "Foo" and "Bar
 MakeDir("Foo", "Bar");
+```
+### Deleting directories
+
+```cs
+using Nake.FS;
 
 // delete directories "Foo" and "Bar
 RemoveDir("Foo", "Bar");
 
 // recursively delete directories starting from "Foo" (globbing patterns)
 RemoveDir("Foo\**\*");
+```
+### Checking file freshness
+
+```cs
+using Nake.FS;
 
 // checks that "codegened.cs" file exists and is up to date
 // in respect to set of files ending with ".dbml" extension  (globbing patterns)
