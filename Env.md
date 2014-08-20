@@ -1,4 +1,4 @@
-Helper class to ease working with environment variables.
+Helper class to simplify working with environment variables.
 
 ```cs
 using Nake.Env;
@@ -16,6 +16,11 @@ Console.WriteLine(Var["Log"]);
 // Checks whether environment variable Log
 // is defined on the process level
 Console.WriteLine(Var.Defined("Log"));
+
+// You can also use null-coalescing operator
+// to provide default value if variable is not defined
+// (if variable is not defined indexer will return null)
+Console.WriteLine(Var["Log"] ?? 1);
 
 // will print out all environment variable pairs
 // which are defined on the process level
