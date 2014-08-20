@@ -28,7 +28,7 @@ using Nake.Run;
 
 // run external tools, such as MSBuild, NUnit, etc
 Exec(@"$ProgramFiles(x86)$\MSBuild\12.0\Bin\MSBuild.exe", 
-     "Nake.sln /p:Configuration={config};OutDir={outDir};ReferencePath={outDir} /m");
+     "Nake.sln /p:Configuration={config};OutDir={outDir}; /m");
 
 // optional parameters gives you more granular control
 Exec("{exe}", "{args}",
