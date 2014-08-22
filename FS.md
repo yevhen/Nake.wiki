@@ -1,6 +1,6 @@
 **File-system convenience functions.**
 
-> NOTE: Internally, uses corresponding MSBuild tasks (by simply wrapping them), so all bugs and constraints of the following functions are the same as for orginal MSBuild tasks.
+> NOTE: Internally, uses corresponding MSBuild tasks (by simply wrapping them), so all bugs and constraints of the following functions are the same as for the original MSBuild tasks.
 
 ### Copying files
 
@@ -33,6 +33,7 @@ Copy(
 );
 ```
 There is also an overload which takes [[FileSet]] as first parameter.
+> NOTE: You can copy only files with this function. Directories cannot be included as in the original MSBuild's Copy task.
 
 ### Moving files
 
