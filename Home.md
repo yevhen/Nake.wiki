@@ -10,7 +10,7 @@ Utility library by use-case:
 * Getting/swapping current directory - [[Location]]
 * Getting script or startup paths - [[Location]]
 * Invoking command-line - [[Run|Run#working-with-command-line]]
-* Launching executables - [Run|Run#running-executables]]
+* Launching executables - [[Run|Run#running-executables]]
 * Executing external MSBuild tasks - [[Run|Run#executing-external-msbuild-tasks]]
 
 Utility library by class (in alphabetical order):
