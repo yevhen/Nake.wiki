@@ -9,9 +9,9 @@ Utility library by use-case:
 * Checking that certain files are up to date - [[FS]]
 * Getting/swapping current directory - [[Location]]
 * Getting script or startup paths - [[Location]]
-* Running MSBuild against solution or set of projects - [[Run|Run#running-msbuild]]
-* Executing any external MSBuild task - [[Run|Run#executing-external-msbuild-tasks]]
 * Invoking command-line - [[Run|Run#working-with-command-line]]
+* Launching executables - [Run|Run#running-executables]]
+* Executing external MSBuild tasks - [[Run|Run#executing-external-msbuild-tasks]]
 
 Utility library by class (in alphabetical order):
 * [[App]]
