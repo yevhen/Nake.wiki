@@ -1,7 +1,7 @@
 Helper class to simplify working with environment variables.
 
 ```cs
-using Nake.Env;
+using static Nake.Env;
 
 // will set environment variable Log to value 1
 // on the process level
