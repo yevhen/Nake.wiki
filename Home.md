@@ -1,5 +1,5 @@
 Utility library by use-case:
-* Controlling Nake's runner - [[App]]
+* Controlling current Nake's runner session - [[Session]]
 * Printing to console in custom color - [[Color]]
 * Working with environment variables - [[Env]]
 * Selecting (including/excluding) files and folders - [[FileSet]]
@@ -8,17 +8,15 @@ Utility library by use-case:
 * Creating or deleting folders - [[FS]]
 * Checking that certain files are up to date - [[FS]]
 * Getting/swapping current directory - [[Location]]
-* Getting script or startup paths - [[Location]]
-* Invoking command-line - [[Run|Run#working-with-command-line]]
-* Launching executables - [[Run|Run#running-executables]]
-* Executing external MSBuild tasks - [[Run|Run#executing-external-msbuild-tasks]]
+* Getting working or startup paths - [[Location]]
+* Invoking programs and commands - [[Shell|Run#working-with-command-line]]
 
 Utility library by class (in alphabetical order):
-* [[App]]
+* [[Session]]
 * [[Color]]
 * [[Env]]
 * [[FileSet]]
 * [[FS]]
 * [[Location]]
 * [[Log]]
-* [[Run]]
+* [[Shell]]
