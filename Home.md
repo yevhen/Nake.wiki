@@ -9,7 +9,7 @@ Utility library by use-case:
 * Checking that certain files are up to date - [[FS]]
 * Getting/swapping current directory - [[Location]]
 * Getting working or startup paths - [[Location]]
-* Invoking programs and commands - [[Shell|Run#working-with-command-line]]
+* Invoking programs and commands - [[Shell|Shell#working-with-command-line]]
 
 Utility library by class (in alphabetical order):
 * [[Session]]
