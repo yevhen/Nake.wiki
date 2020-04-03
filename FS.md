@@ -5,7 +5,7 @@
 ### Copying files
 
 ```cs
-using Nake.FS;
+using static Nake.FS;
 
 // copy "a.txt", "b.txt" to "aa.txt", "bb.txt"
 Copy(
