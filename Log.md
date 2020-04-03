@@ -1,7 +1,7 @@
 Shortcut methods for printing messages to console.
 
 ```cs
-using Nake.Log;
+using static Nake.Log;
 
 // prints trace-level message using specified format string and arguments
 // the message will be printed in 'DarkGreen' color and 
