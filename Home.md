@@ -10,6 +10,7 @@ Utility library by use-case:
 * Getting/swapping current directory - [[Location]]
 * Getting working or startup paths - [[Location]]
 * Invoking programs and commands - [[Shell|Shell#working-with-command-line]]
+* Using MSBuild tasks and libraries - [[MSBuild]]
 
 Utility library by class (in alphabetical order):
 * [[Session]]
@@ -19,4 +20,5 @@ Utility library by class (in alphabetical order):
 * [[FS]]
 * [[Location]]
 * [[Log]]
+* [[MSBuild]]
 * [[Shell]]
