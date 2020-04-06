@@ -11,6 +11,12 @@ Console.WriteLine(CurrentDirectory);
 // which rely on Location.CurrentDirectory;
 CurrentDirectory = "C:\Temp";
 
+// will print out file path of the calling script
+Console.WriteLine(NakeScriptPath());
+
+// will print out directory path of the calling script
+Console.WriteLine(NakeScriptDirectory());
+
 // will print out path to directory in which Nake was started
 Console.WriteLine(NakeStartupDirectory);
 
